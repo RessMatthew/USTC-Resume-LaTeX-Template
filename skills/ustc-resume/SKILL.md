@@ -19,17 +19,19 @@ When using Git, confirm the private directory is ignored before adding personal 
 
 For an existing private template, edit its `resume.tex` directly. For a fresh draft, copy [the template](assets/template/) into a new private directory and replace all example content, including the sample portrait. A photo is optional.
 
-For structured input, follow [the example JSON](assets/profile.example.json). Use plain text for every field. Run from the user's workspace with an unused variant name.
+For structured input, follow [the example JSON](assets/profile.example.json). Use plain text for every field. Run [the Python entry point](scripts/tailor_resume.py) from the user's workspace with an unused variant name. It writes TeX, compiles with XeLaTeX, checks the page count and log, and renders previews.
 
 ```sh
-python3 "$SKILL/scripts/render_profile.py" private/profile.json --variant backend --jd private/job.txt
+python3 "$SKILL/scripts/tailor_resume.py" private/profile.json --variant backend --jd private/job.txt
 ```
 
-Omit `--jd` to keep all entries. Otherwise untagged entries stay and at least one tag must match for tagged entries. Review the selection against the actual role, including synonyms. Add `--no-logo` or `--photo private/photo.jpg` when appropriate. Edit the generated TeX for subsequent revisions.
+Omit `--jd` to keep all entries. Otherwise untagged entries stay and at least one tag must match for tagged entries. Review the selection against the actual role, including synonyms. Add `--no-logo` or `--photo private/photo.jpg` when appropriate. Use [`render_profile.py`](scripts/render_profile.py) with the same profile options to generate TeX only.
 
 Preserve the class, blue section rules and type sizes unless a design change is requested. Use `\resumeHeader[image/logo.png][]{...}` for a logo without a photo, or `\resumeHeader[][]{...}` for text alone. Add `\contactInfo{...}{...}{}{}` rows inside the header. In handwritten TeX, escape special characters such as `\%`, `\&`, `\_` and `\#`. The JSON renderer escapes them automatically.
 
 ## Check the result
+
+Run [`build_and_check.py`](scripts/build_and_check.py) after manual edits or to retry a failed check on the generated draft.
 
 ```sh
 python3 "$SKILL/scripts/build_and_check.py" private/backend/resume.tex

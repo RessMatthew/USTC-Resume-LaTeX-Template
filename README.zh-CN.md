@@ -14,7 +14,7 @@
 npx skills add RessMatthew/USTC-Resume-LaTeX-Template --skill ustc-resume
 ```
 
-也可以克隆仓库，直接让助手阅读 [SKILL.md](skills/ustc-resume/SKILL.md)。Skill 目录已包含模板和两份脚本。
+也可以克隆仓库，直接让助手阅读 [SKILL.md](skills/ustc-resume/SKILL.md)。Skill 目录已包含模板和 [Python 脚本](skills/ustc-resume/scripts/)。
 
 可以这样向助手描述任务。
 
@@ -49,13 +49,14 @@ make check
 mkdir -p private
 cp -n skills/ustc-resume/assets/profile.example.json private/profile.json
 # 请先编辑经历库并保存岗位描述，再继续执行。
-python3 skills/ustc-resume/scripts/render_profile.py private/profile.json --jd private/backend.txt --variant backend
-make check SOURCE=private/backend/resume.tex
+python3 skills/ustc-resume/scripts/tailor_resume.py private/profile.json --jd private/backend.txt --variant backend
 ```
+
+一条命令即可生成 `private/backend/resume.tex`，并将 PDF 和页面预览写入 `private/backend/build/`。
 
 - **筛选经历**时保留没有标签的条目，以及 `tags` 中至少一个关键词命中岗位描述的条目。省略 `--jd` 会保留所有经历。请复核同义词与岗位相关性。
 - **版本管理**使用独立目录。首次生成后可直接修改 `private/backend/resume.tex`，也可以换一个 `--variant` 生成新版本。渲染时可加 `--no-logo` 隐藏校徽，或用 `--photo private/photo.jpg` 添加照片。
-- **页数检查**默认为一页。需要两页时，给 Make 传入 `PAGES=2`，或给 Python 检查脚本传入 `--pages 2`。通过检查后请继续查看草稿目录下 `build/` 中的 PDF 和预览图。
+- **页数检查**默认为一页。需要两页时传入 `--pages 2`。通过检查后请查看草稿目录下 `build/` 中的 PDF 和预览图。修改 TeX 后，可用 `make check SOURCE=private/backend/resume.tex` 重新检查。检查两页版本时加上 `PAGES=2`。
 
 个人资料请放在 `private/` 内，仓库已忽略该目录。直接替换受版本控制的示例照片或修改公开模板，仍有可能把个人信息提交到仓库。
 

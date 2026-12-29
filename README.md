@@ -14,7 +14,7 @@ Install it in the project where you keep your resume with the [Skills CLI](https
 npx skills add RessMatthew/USTC-Resume-LaTeX-Template --skill ustc-resume
 ```
 
-You can also clone this repository and ask your agent to read [SKILL.md](skills/ustc-resume/SKILL.md) directly. The skill folder includes the template and both scripts.
+You can also clone this repository and ask your agent to read [SKILL.md](skills/ustc-resume/SKILL.md) directly. The skill folder includes the template and its [Python scripts](skills/ustc-resume/scripts/).
 
 Give your agent a request like this one.
 
@@ -49,13 +49,14 @@ The optional [JSON profile](skills/ustc-resume/assets/profile.example.json) stor
 mkdir -p private
 cp -n skills/ustc-resume/assets/profile.example.json private/profile.json
 # Edit the profile and save the job description before continuing.
-python3 skills/ustc-resume/scripts/render_profile.py private/profile.json --jd private/backend.txt --variant backend
-make check SOURCE=private/backend/resume.tex
+python3 skills/ustc-resume/scripts/tailor_resume.py private/profile.json --jd private/backend.txt --variant backend
 ```
+
+The command writes `private/backend/resume.tex` and builds the PDF and page previews in `private/backend/build/`.
 
 - **Selection** keeps untagged entries and entries with a matching keyword in `tags`. Omit `--jd` to include everything. Review the matches for synonyms and relevance.
 - **Variants** use separate directories. Edit `private/backend/resume.tex` or choose a new `--variant` for another draft. Add `--no-logo` or `--photo private/photo.jpg` to the render command as needed.
-- **Checks** expect one page by default. Use `PAGES=2` with Make or `--pages 2` with the Python checker for a two-page target. Inspect the PDF and previews in the draft's `build/` directory even when checks pass.
+- **Checks** expect one page by default. Pass `--pages 2` for a two-page target. Inspect the PDF and previews in the draft's `build/` directory even when checks pass. After editing the TeX, run `make check SOURCE=private/backend/resume.tex`. Add `PAGES=2` to recheck a two-page draft.
 
 Keep personal files under `private/`. This repository ignores that directory. Replacing a tracked sample photo or editing the public template directly can still expose your data in a commit.
 

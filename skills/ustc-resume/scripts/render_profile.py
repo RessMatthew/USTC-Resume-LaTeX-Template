@@ -118,13 +118,17 @@ def create(args):
     return path
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_profile_arguments(parser):
     parser.add_argument("profile", type=Path, help="plain-text JSON profile")
     parser.add_argument("--variant", required=True, help="new folder name under private/")
     parser.add_argument("--jd", type=Path, help="job description used to filter tagged entries")
     parser.add_argument("--no-logo", action="store_true")
     parser.add_argument("--photo", type=Path, help="optional local photo")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_profile_arguments(parser)
     try:
         print(create(parser.parse_args()))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:

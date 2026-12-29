@@ -104,6 +104,20 @@ class ResumeTest(unittest.TestCase):
         self.assertIn(r"\resumeHeader[][image/photo.jpeg]", content)
         self.check(draft)
 
+    def test_tailor_resume_keeps_draft_when_page_check_fails(self):
+        (self.work / "job.txt").write_text("Hiring a FastAPI developer", encoding="utf-8")
+        result = self.cli(
+            "tailor_resume.py", PROFILE, "--variant", "backend", "--jd", "job.txt",
+            "--pages", 2, ok=False,
+        )
+        draft = self.work / "private" / "backend"
+        content = (draft / "resume.tex").read_text(encoding="utf-8")
+        self.assertIn("FastAPI", content)
+        self.assertNotIn("文献阅读工作台", content)
+        self.assertIn("Expected 2 page(s), got 1.", result)
+        self.assertTrue((draft / "build" / "resume.pdf").is_file())
+        self.assertTrue((draft / "build" / "page-1.png").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
