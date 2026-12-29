@@ -1,0 +1,4 @@
+interface:
+  display_name: "USTC Resume"
+  short_description: "Tailor and check a one-page USTC LaTeX resume"
+  default_prompt: "Use $ustc-resume to tailor my resume to this job description and review the rendered PDF."

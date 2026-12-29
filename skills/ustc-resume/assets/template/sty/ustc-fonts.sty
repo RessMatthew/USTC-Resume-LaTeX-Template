@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sty/ustc-fonts}[2026/12/29 USTC resume fonts]
+\RequirePackage{xeCJK}
+% Fandol omits the OpenType script tags xeCJK normally requests.
+\defaultCJKfontfeatures{}
+
+% File names let TeX Live find these fonts without a system-wide install.
+\setmainfont{texgyretermes}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  ItalicFont = *-italic,
+  BoldFont = *-bold,
+  BoldItalicFont = *-bolditalic
+]
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont = FandolHei-Regular.otf,
+  ItalicFont = FandolKai-Regular.otf,
+  BoldItalicFont = FandolHei-Bold.otf
+]
+\setCJKsansfont{FandolHei-Regular.otf}[
+  BoldFont = FandolHei-Bold.otf,
+  ItalicFont = FandolKai-Regular.otf
+]
+\setCJKmonofont{FandolFang-Regular.otf}
+\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}
+\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
+\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
+\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}
+
+\newcommand*{\songti}{\CJKfamily{zhsong}}
+\newcommand*{\heiti}{\CJKfamily{zhhei}}
+\newcommand*{\kaishu}{\CJKfamily{zhkai}}
+\newcommand*{\fangsong}{\CJKfamily{zhfs}}
+\endinput

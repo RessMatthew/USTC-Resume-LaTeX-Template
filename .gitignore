@@ -1,0 +1,27 @@
+# Personal material and generated variants
+private/
+profile.json
+profile.yaml
+profile.yml
+*.local.tex
+*.local.jpg
+*.local.jpeg
+*.local.png
+
+# Build output and editor files
+build/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.fls
+*.fdb_latexmk
+*.toc
+*.xdv
+*.pdf
+*.bbl
+*.blg
+__pycache__/
+.venv/
+.DS_Store

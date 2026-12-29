@@ -1,27 +1,13 @@
 \documentclass{cls/resume}
-\usepackage{sty/zh_CN-Adobefonts_external} 
-\usepackage{sty/linespacing_fix}
-\usepackage{cite}
-\usepackage{graphicx}
-\usepackage{textpos}
-\usepackage{xcolor}
-\usepackage{titlesec}
 
 \begin{document}
-\pagenumbering{gobble}
 
-\name{某某某}
-\contactInfo{\textit{手机}：(+86) 138-xxxx-xxxx}{\textit{性别}：男}{}{}
-\contactInfo{\textit{邮箱}：example@email.com}{\textit{籍贯}：某省某市}{}{}
-
-\begin{textblock*}{6cm}(-0.2cm, -2.9cm)
-    \includegraphics[width=6cm]{image/logo.png}
-\end{textblock*}
-\begin{textblock*}{2.5cm}(14.9cm, -2.9cm)
-    \includegraphics[width=2.5cm]{image/identification_photo.jpeg}
-\end{textblock*}
-
-\vspace{0.2cm} 
+% Use \resumeHeader[image/logo.png][] for no photo, or [][] for text only.
+\resumeHeader[image/logo.png][image/identification_photo.jpeg]{
+  \name{某某某}
+  \contactInfo{手机：(+86) 138-xxxx-xxxx}{性别：男}{}{}
+  \contactInfo{邮箱：example@example.com}{籍贯：某省某市}{}{}
+}
 
 \section{教育背景}
 \datedsubsection{\textbf{中国科学技术大学} | 计算机科学与技术 | \textit{硕士} | 985}{2023.9 - 2025.6}
@@ -71,7 +57,7 @@
 \section{技术能力}
 \begin{itemize}[parsep=0.2ex]
     \item \textbf{技能}: Python, C, C++, Shell
-    \item \textbf{语言}: 英语(IELTS, 7.5)，德语(CET-6)，普通话(母语)
+    \item \textbf{语言}: 英语（IELTS 7.5, CET-6），普通话(母语)
     \item 熟悉 DeepSpeed框架多机多卡使用, vLLM推理加速框架, 模型量化等。
     \item \textbf{学生工作}: 院篮球队队长 (校冠军), 校学生会会长。
 \end{itemize}
