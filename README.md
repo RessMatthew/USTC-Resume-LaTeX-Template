@@ -34,13 +34,6 @@ make check
 
 Open `build/resume.pdf` and `build/page-1.png`. Without Make, run `python3 skills/ustc-resume/scripts/build_and_check.py`.
 
-<details>
-<summary>Preview the one-page sample</summary>
-
-![One-page resume with the USTC logo and optional photo](skills/ustc-resume/assets/template/readme_image/example.png)
-
-</details>
-
 ## Keep one profile for several roles
 
 The optional [JSON profile](skills/ustc-resume/assets/profile.example.json) stores plain text. From the repository root, copy it into `private/`, replace the examples with your own facts, and save the job description as `private/backend.txt`.
@@ -65,3 +58,9 @@ Keep personal files under `private/`. This repository ignores that directory. Re
 Run `make test` for the regression tests and `make template` for a standalone archive for online editors. See [AGENTS.md](AGENTS.md) for repository conventions.
 
 The code is [MIT licensed](LICENSE) and builds on [hijiangtao/resume](https://github.com/hijiangtao/resume). The USTC logo and sample portrait are excluded from the code license. Fonts are provided by the TeX distribution under their respective licenses.
+
+## Preview
+
+This one-page English sample uses fictional details. [View the editable LaTeX source](skills/ustc-resume/assets/template/resume.en.tex).
+
+![English USTC resume with an optional portrait and sections for education, publications, internships, research, and skills](skills/ustc-resume/assets/template/readme_image/example.en.png)

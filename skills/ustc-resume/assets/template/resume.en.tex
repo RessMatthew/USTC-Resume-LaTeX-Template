@@ -1,0 +1,72 @@
+% Fictional resume for the English preview on the project homepage.
+\documentclass{cls/resume}
+
+\linespread{1.04}
+\setlist[itemize]{itemsep=1.25pt}
+\newcommand{\skillitem}[2]{%
+  \item \makebox[7.5em][l]{\textbf{#1}}#2%
+}
+
+\begin{document}
+
+\resumeHeader[image/logo.png][image/identification_photo.jpeg]{
+  \name{\textbf{Alex Chen}}
+  \contactInfo{alex.chen@example.com}{Hefei, China}{}{}
+  \contactInfo{+86 138-XXXX-XXXX}{example.com/alexchen}{}{}
+}
+
+\section{Education}
+\datedsubsection{\textbf{University of Science and Technology of China}}{Sep 2023 -- Jun 2025}
+\begin{itemize}
+  \item \textbf{M.S. in Computer Science and Technology}. National Graduate Scholarship (top 1\%).
+  \item Studied deep learning, stochastic processes, and optimization. Completed additional coursework in distributed systems and the theory of computation.
+\end{itemize}
+
+\datedsubsection{\textbf{University of Science and Technology of China}}{Sep 2019 -- Jun 2023}
+\begin{itemize}
+  \item \textbf{B.Eng. in Computer Science and Technology}. GPA 4.25/4.30.
+  \item Received two National Scholarships (top 0.2\%), regional ICPC gold and silver medals, and first prize in the National Undergraduate Mathematical Contest in Modeling.
+  \item Coursework in algorithms, operating systems, networking, compilers, and databases.
+\end{itemize}
+
+\section{Publications}
+\begin{itemize}
+  \item Chen, A., Wang, J., and Li, Y. \textit{Token Mixing for Compact Vision Transformers}.\\
+  Workshop on Efficient Vision Models, 2024.
+\end{itemize}
+
+\section{Internship Experience}
+\datedsubsection{\textbf{Example Technology} \textbar{} Research Intern}{Sep 2025 -- Dec 2025}
+\begin{itemize}
+  \item Built a React station map and rolled it out across a suite of apps using local storage and a JavaScript bridge.
+  \item Developed a Chrome extension for payment confirmation and order details, then integrated related offers into the checkout flow.
+\end{itemize}
+
+\section{Research Experience}
+\datedsubsection{\textbf{Retrieval-Augmented Medical Question Answering}}{Oct 2024 -- May 2025}
+\begin{itemize}
+  \item Designed a retrieval-augmented system that grounds generated answers in passages from a medical reference collection. Updated the search index as the source material changed.
+  \item Embedded reference passages with Sentence Transformers, indexed them in FAISS, and supplied the top results to Llama. Improved answer accuracy by 15\% over a baseline without retrieval in offline tests.
+\end{itemize}
+
+\datedsubsection{\textbf{Real-Time Traffic Detection with YOLOv5}}{Mar 2025 -- Jul 2025}
+\begin{itemize}
+  \item Integrated a convolutional attention module into YOLOv5 to highlight features associated with small objects. Tuned the detector for vehicles and pedestrians at different scales.
+  \item Trained and evaluated the detector on BDD100K using transfer learning and data augmentation. Improved mean average precision by 4.5\% over the baseline while maintaining 35 FPS.
+\end{itemize}
+
+\datedsubsection{\textbf{English--Chinese Machine Translation}}{Jun 2024 -- Aug 2024}
+\begin{itemize}
+  \item Implemented a GRU encoder--decoder in PyTorch and added Bahdanau attention so the decoder could use relevant source tokens at each step.
+  \item Evaluated on a held-out English--Chinese test set and achieved a BLEU score of 23.6.
+\end{itemize}
+
+\section{Technical Skills}
+\begin{itemize}
+  \skillitem{Programming}{Python, C, C++, and shell scripting}
+  \skillitem{ML systems}{PyTorch, DeepSpeed, vLLM, and model quantization}
+  \skillitem{Languages}{Mandarin (native) and English (IELTS 7.5)}
+  \skillitem{Leadership}{Student union president and departmental basketball captain}
+\end{itemize}
+
+\end{document}
